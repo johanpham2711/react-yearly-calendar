@@ -112,13 +112,22 @@ export function YearCalendar({ year, periods }: YearCalendarProps) {
       <Box
         sx={{
           display: 'grid',
-          gridTemplateColumns: { xs: 'repeat(1, minmax(0, 1fr))', sm: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)' },
-          gap: 2,
+          gridTemplateColumns: {
+            xs: 'repeat(1, minmax(0, 1fr))',
+            sm: 'repeat(2, minmax(0, 1fr))',
+            md: 'repeat(3, minmax(0, 1fr))',
+            lg: 'repeat(4, minmax(0, 1fr))',
+          },
+          gap: 1.5,
         }}
       >
         {months.map((month) => (
-          <Paper key={month.name} variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
-            <Typography variant="subtitle1" fontWeight={600} gutterBottom>
+          <Paper
+            key={month.name}
+            variant="outlined"
+            sx={{ p: 1.5, borderRadius: 2, backgroundColor: '#fafbff' }}
+          >
+            <Typography variant="subtitle2" fontWeight={600} gutterBottom>
               {month.name}
             </Typography>
             <MonthGrid matrix={month.matrix} />
@@ -140,8 +149,8 @@ function MonthGrid({ matrix }: MonthGridProps) {
     <Box
       sx={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(7, minmax(34px, 1fr))',
-        gap: 0.5,
+        gridTemplateColumns: 'repeat(7, minmax(0, 1fr))',
+        gap: 0.3,
       }}
     >
       {WEEKDAY_LABELS.map((label) => (
@@ -180,14 +189,14 @@ function DayBox({ cell }: DayBoxProps) {
   return (
     <Box
       sx={{
-        height: 34,
+        height: 28,
         borderRadius: 1,
         border: `1px solid ${borderColor}`,
         backgroundColor,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontSize: 13,
+        fontSize: 11,
         color: cell.inCurrentMonth ? 'text.primary' : 'text.disabled',
         fontWeight: isToday ? 700 : 500,
         position: 'relative',

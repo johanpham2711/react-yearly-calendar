@@ -5,6 +5,7 @@ import CssBaseline from '@mui/material/CssBaseline'
 import Divider from '@mui/material/Divider'
 import FormControl from '@mui/material/FormControl'
 import InputLabel from '@mui/material/InputLabel'
+import IconButton from '@mui/material/IconButton'
 import List from '@mui/material/List'
 import ListItem from '@mui/material/ListItem'
 import ListItemText from '@mui/material/ListItemText'
@@ -15,6 +16,8 @@ import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { ThemeProvider, createTheme } from '@mui/material/styles'
 import dayjs from 'dayjs'
+import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew'
+import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos'
 import { YearCalendar } from './components/YearCalendar'
 import { mockMonitoringPeriods } from './mock/monitoringPeriods'
 import type { MonitoringPeriod } from './types/calendar'
@@ -31,10 +34,13 @@ const theme = createTheme({
 })
 
 const CURRENT_YEAR = dayjs().year()
-const YEARS = Array.from({ length: 5 }, (_, index) => CURRENT_YEAR - 1 + index)
-
 function App() {
   const [year, setYear] = useState(CURRENT_YEAR)
+
+  const yearOptions = useMemo(
+    () => Array.from({ length: 7 }, (_, index) => year - 3 + index),
+    [year],
+  )
 
   const periodsForYear = useMemo(
     () =>
@@ -59,6 +65,11 @@ function App() {
               Yearly view of planned monitoring periods with standard and special phases.
             </Typography>
           </Box>
+        <YearSwitcher
+          year={year}
+          onPrevious={() => setYear((value) => value - 1)}
+          onNext={() => setYear((value) => value + 1)}
+        />
           <Box
             sx={{
               display: 'grid',
@@ -79,7 +90,7 @@ function App() {
                   value={year}
                   onChange={(event) => setYear(Number(event.target.value))}
                 >
-                  {YEARS.map((option) => (
+                  {yearOptions.map((option) => (
                     <MenuItem key={option} value={option}>
                       {option}
                     </MenuItem>
@@ -130,6 +141,33 @@ function PeriodListItem({ period }: PeriodListItemProps) {
         color: period.kind === 'special' ? 'error.main' : 'primary.main',
       }}
     />
+  )
+}
+
+type YearSwitcherProps = {
+  year: number
+  onPrevious: () => void
+  onNext: () => void
+}
+
+function YearSwitcher({ year, onPrevious, onNext }: YearSwitcherProps) {
+  return (
+    <Box display="flex" alignItems="center" justifyContent="center" gap={2}>
+      <IconButton
+        aria-label="Previous year"
+        color="primary"
+        onClick={onPrevious}
+        size="large"
+      >
+        <ArrowBackIosNewIcon fontSize="small" />
+      </IconButton>
+      <Typography variant="h5" fontWeight={700}>
+        {year}
+      </Typography>
+      <IconButton aria-label="Next year" color="primary" onClick={onNext} size="large">
+        <ArrowForwardIosIcon fontSize="small" />
+      </IconButton>
+    </Box>
   )
 }
 
